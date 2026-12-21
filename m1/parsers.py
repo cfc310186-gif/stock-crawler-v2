@@ -86,7 +86,7 @@ def monthly(raw, code, market):
     vi = fields.index("成交股數" if market == "TWSE" else "成交張數")
     result = {}
     for row in table["data"]:
-        y, m, d = map(int, row[0].split("/"))
+        y, m, d = (int(re.sub(r"\D", "", part)) for part in row[0].split("/"))
         date = f"{y + 1911:04}-{m:02}-{d:02}"
         volume = number(row[vi])
         result[date] = {
